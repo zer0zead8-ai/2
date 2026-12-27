@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>روزنگار، پلنر فارسی</title>
+<meta name="claude:search" content="پلنر فارسی با تقویم شمسی: کارهای روزانه، ماه، عادت‌ها، هدف‌ها، یادداشت روز و تایمر تمرکز. داده‌ها در مرورگر ذخیره می‌شوند.">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#FDE100">
+<style>@font-face{font-family:Vazirmatn;src:url(font.woff2);font-weight:100 900}
+:root{--bg:#232529;--card:#31343a;--c2:#3d4148;--ink:#ececee;--mute:#a7aab2;--line:#474b53;--acc:#FDE100;--sun:#FDE100;color-scheme:dark}
+:root[data-look=light]{--bg:#d9dadd;--card:#ececee;--c2:#dfe0e3;--ink:#2b2e33;--mute:#62656d;--line:#c4c6cb;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 90% -5%,#FDE10033,transparent 42%),var(--bg);color:var(--ink);font:15px/1.8 Vazirmatn,Tahoma,sans-serif}
+main{max-width:640px;margin:auto;padding:18px 14px calc(100px + env(safe-area-inset-bottom))}h1{font-size:28px;font-weight:900;margin:0}h2{font-size:16px;font-weight:800;margin:14px 0 10px;border-inline-start:5px solid #FDE100;padding-inline-start:9px}small{color:var(--mute)}
+button,input,select,textarea{font:inherit;color:var(--ink);background:var(--c2);border:1px solid var(--line);border-radius:14px;padding:8px 12px;max-width:100%}button{cursor:pointer;transition:transform .15s,box-shadow .2s}button:active{transform:scale(.92)}:focus-visible{outline:3px solid #FDE100}textarea{width:100%;min-height:90px}
+.on,.grid button.on{background:linear-gradient(145deg,#FDE100,#e5c900);color:#2b2e33;border-color:#FDE100;font-weight:800;box-shadow:0 6px 18px #FDE10045}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:4px 0}.grow{flex:1;min-width:0}
+.box{background:linear-gradient(160deg,var(--card),var(--c2));border:1px solid var(--line);border-radius:26px;padding:16px;margin:12px 0;box-shadow:0 12px 28px #23252955}
+.item{display:flex;gap:8px;align-items:center;background:var(--card);border-radius:18px;padding:10px 12px;margin:8px 0;border-inline-start:4px solid #FDE100;box-shadow:0 4px 12px #23252933}.item[hidden]{display:none}.done{text-decoration:line-through;color:var(--mute)}.hi{font-weight:900}
+input[type=checkbox]{appearance:none;width:26px;height:26px;padding:0;border-radius:9px;border:2px solid #FDE100;flex:none}input[type=checkbox]:checked{background:#FDE100;box-shadow:inset 0 0 0 4px var(--card)}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center}.grid button{padding:6px 0;font-size:12px;border-radius:13px}.dot{border-bottom:4px solid #FDE100}
+.grid button.sm{background:#FDE100;color:#2b2e33}.grid button.se{background:#cfd0d4;color:#2b2e33}.grid button.sn{background:#232529;color:#FDE100;border-color:#FDE100}.grid button.sr{background:#8b8e96;color:#232529}.grid button.sr.r2{background:#a7aab2}.grid button.now{border:3px solid #232529;box-shadow:0 0 0 3px #FDE100}.grid button.pick{outline:3px solid var(--ink)}
+.hero{display:flex;gap:16px;align-items:center;background:linear-gradient(135deg,#FDE100,#e5c900);color:#2b2e33;border-radius:30px;padding:20px;margin-bottom:12px;box-shadow:0 14px 34px #FDE10040}.hero b{color:#2b2e33!important}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;text-align:center}.tiles .box{margin:0;padding:12px 6px}.tiles svg{margin:auto}.box b{font-size:18px}
+svg{display:block;width:100%}polyline{stroke:#FDE100;filter:drop-shadow(0 3px 5px #FDE10088)}progress{width:100%;height:12px;appearance:none;border:0;border-radius:9px;overflow:hidden;background:var(--line)}progress::-webkit-progress-bar{background:var(--line)}progress::-webkit-progress-value{background:#FDE100}
+.timer{font-size:64px;font-weight:900;text-align:center}
+.stk{width:36px;height:36px;flex:none;display:inline-block}.sb{padding:2px;border:0;background:none}
+#nav{position:fixed;bottom:0;inset-inline:0;display:flex;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);border-radius:28px 28px 0 0;padding:8px 6px calc(8px + env(safe-area-inset-bottom));z-index:10;box-shadow:0 -10px 30px #23252955}
+#nav button{background:none;border:0;font-size:12px;color:var(--mute);min-width:60px;padding:4px}#nav button svg{width:24px;height:24px;margin:auto}#nav button.on{background:#FDE100;color:#2b2e33}
+.menu{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.menu button{border-radius:22px;padding:14px 4px;background:var(--card)}.menu .stk{width:52px;height:52px;display:block;margin:0 auto 6px}
+#pk{position:fixed;inset:auto 0 0;max-height:75vh;overflow:auto;background:var(--card);border-top:5px solid #FDE100;border-radius:28px 28px 0 0;padding:14px;z-index:20}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:6px;text-align:center;font-size:12px}.sg .stk,.badge .stk{width:56px;height:56px;margin:auto}.badge{text-align:center}.locked .stk{opacity:.3;filter:grayscale(1)}
+#view>*{animation:in .35s ease-out backwards}#view>:nth-child(2){animation-delay:.06s}#view>:nth-child(3){animation-delay:.12s}@keyframes in{from{opacity:0;transform:translateY(14px)}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background-image:radial-gradient(#8b8e9633 1.2px,transparent 1.5px);background-size:22px 22px}
+header,h1+small{display:block}h1{color:var(--ink);text-shadow:0 4px 18px #FDE10055}
+.box{position:relative;overflow:hidden;border-top:1px solid #a7aab255;box-shadow:0 18px 34px #23252966,inset 0 1px 0 #ececee18}
+.box::after{content:"";position:absolute;width:120px;height:120px;border:18px solid #FDE10012;border-radius:50%;top:-55px;left:-45px;pointer-events:none}
+.scene{border-radius:34px;overflow:hidden;position:relative;margin-bottom:14px;box-shadow:0 22px 40px #FDE10030,0 14px 30px #23252988}
+.scene>svg{height:auto}.scene .txt{position:absolute;top:16px;right:20px;left:20px;color:#2b2e33}.scene.dk .txt{color:#ececee}.scene .txt b{display:block;font-size:34px;font-weight:900;line-height:1.5}
+.pill{display:inline-block;background:#232529;color:#FDE100;border-radius:30px;padding:3px 14px;font-size:13px;font-weight:700}
+.tiles .box{border-bottom:4px solid #FDE100}.item{background:linear-gradient(100deg,var(--c2),var(--card));padding:13px}
+.menu button{background:linear-gradient(160deg,var(--c2),var(--card));box-shadow:0 10px 22px #23252955;border-bottom:4px solid #FDE100;font-weight:700}
+.week{display:flex;gap:9px;align-items:flex-end;height:140px;text-align:center;font-size:12px}.week>div{flex:1}.week i{display:block;border-radius:20px;background:linear-gradient(#FDE100,#e5c90055);box-shadow:0 0 14px #FDE10055;min-height:10px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><pattern id="p0" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#FDE100"/></pattern><pattern id="p1" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#cfd0d4"/></pattern><pattern id="p2" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#232529"/><path d="M-1 7L7-1" stroke="#FDE100" stroke-width="2.5"/></pattern><pattern id="p3" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#232529"/><path d="M-1 7L7-1" stroke="#8b8e96" stroke-width="2.5"/></pattern><pattern id="p4" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#232529"/><circle cx="3" cy="3" r="2" fill="#FDE100"/></pattern><pattern id="p5" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#232529"/><circle cx="3" cy="3" r="2" fill="#cfd0d4"/></pattern><pattern id="p6" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#3d4148"/></pattern></defs></svg><main>
+<h1 id="title"></h1><small id="sub"></small>
+<nav id="nav"></nav>
+<div id="view"></div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fa=n=>Number(n).toLocaleString('fa-IR',{useGrouping:false});
+const KEY='roozneghar';
+let db={tasks:{},notes:{},habits:[],goals:[]};
+try{db=Object.assign(db,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){$('sub').textContent='ذخیره در این مرورگر ممکن نیست.'}};
+const key=d=>d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const jf=(d,o)=>new Intl.DateTimeFormat('fa-IR-u-ca-persian',o).format(d);
+const jd=d=>+new Intl.DateTimeFormat('en-US-u-ca-persian',{day:'numeric'}).format(d).match(/\d+/)[0];
+const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d};
+let sel=today(),tab='امروز';
+const week=d=>add(d,-((d.getDay()+1)%7));
+const btn=(a,v,t,c='',label='')=>`<button data-a="${a}" data-v="${v}" class="${c}"${label?` aria-label="${label}"`:''}>${t}</button>`;
+const form=(a,ph,extra='')=>`<div class="row"><input id="in" class="grow" placeholder="${ph}">${extra}${btn(a,'','افزودن','on')}</div>`;
+
+const views={
+'امروز'(){
+ const k=key(sel),list=db.tasks[k]||[];
+ let h='<div class="grid">';
+ for(let i=0;i<7;i++){const d=add(week(sel),i);h+=btn('day',d.getTime(),jf(d,{weekday:'narrow'})+'<br>'+fa(jd(d)),key(d)===k?'on':(db.tasks[key(d)]||[]).length?'dot':'')}
+ h+='</div><div class="row" style="margin-top:8px">'+btn('shift',-7,'هفته قبل')+btn('shift',7,'هفته بعد')+btn('now','','امروز')+'</div>';
+ const n=list.filter(t=>t.done).length;
+ h+=`<h2>کارها (${fa(n)} از ${fa(list.length)})</h2><progress max="${list.length||1}" value="${n}"></progress>`;
+ h+=form('task','کار تازه',`<input type="time" id="time" aria-label="ساعت"><select id="cat" aria-label="دسته">${CATS.map((c,i)=>`<option value="${i}">${c[0]}</option>`).join('')}</select><input type="number" id="dur" min="0" placeholder="دقیقه" style="width:80px"><select id="rp" aria-label="تکرار"><option value="0">بدون تکرار</option><option value="1">هر روز (۳۰ روز)</option><option value="7">هر هفته (۱۲ هفته)</option><option value="sm">همهٔ روزکارها</option><option value="se">همهٔ عصرکارها</option><option value="sn">همهٔ شب‌کارها</option><option value="sr">همهٔ استراحت‌ها</option></select><select id="pr" aria-label="اولویت"><option value="">عادی</option><option value="hi">مهم</option></select>`);
+ h+=list.map((t,i)=>`<div class="item"><input type="checkbox" data-a="check" data-v="${i}" ${t.done?'checked':''}><span class="grow ${t.done?'done':t.pr}">${esc(t.x)} <small>${esc(t.time)} ${tag(t)}</small></span>${btn('move',i,'فردا')}${btn('del',i,'✕','','حذف')}</div>`).join('')||'<p>هنوز کاری ندارید. اولین کار را اضافه کنید.</p>';
+ return h+`<h2>یادداشت روز</h2><textarea id="note" placeholder="امروز چطور گذشت؟">${esc(db.notes[k]||'')}</textarea>`},
+'ماه'(){
+ const first=add(sel,1-jd(sel));let h=`<h2>${jf(sel,{month:'long',year:'numeric'})}</h2><div class="row">${btn('day',add(first,-1).getTime(),'ماه قبل')}${btn('day',add(first,32).getTime(),'ماه بعد')}</div><div class="grid">`;
+ h+=['ش','ی','د','س','چ','پ','ج'].map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat((first.getDay()+1)%7);
+ for(let d=first,i=0;i<31&&(i===0||jd(d)!==1);i++,d=add(d,1))h+=btn('open',d.getTime(),fa(jd(d)),key(d)===key(today())?'on':(db.tasks[key(d)]||[]).length?'dot':'');
+ return h+'</div>'},
+'عادت‌ها'(){
+ return form('habit','عادت تازه، مثلاً مطالعه')+'<p><small>هفت روز اخیر؛ امروز سمت چپ است.</small></p>'+db.habits.map((b,i)=>`<div class="item"><span class="grow">${esc(b.x)}</span>${[6,5,4,3,2,1,0].map(n=>{const k=key(add(today(),-n));return btn('tick',i+'|'+k,fa(jd(add(today(),-n))),b.days[k]?'on':'')}).join('')}${btn('dh',i,'✕','','حذف')}</div>`).join('')},
+'هدف‌ها'(){
+ return form('goal','هدف تازه')+db.goals.map((g,i)=>`<div class="item"><div class="grow">${esc(g.x)} <small>${fa(g.p)}٪</small><progress max="100" value="${g.p}"></progress></div>${btn('gp',i+'|10','+')}${btn('gp',i+'|-10','−')}${btn('dg',i,'✕','','حذف')}</div>`).join('')},
+'تمرکز'(){
+ return `<div class="timer" id="clock"></div><div class="row" style="justify-content:center">${btn('run','',end?'توقف':'شروع','on')}${btn('set',25,'۲۵ دقیقه کار')}${btn('set',5,'۵ دقیقه استراحت')}</div>`},
+'پشتیبان'(){
+ return `<p>متن زیر را کپی کنید و نگه دارید. برای بازیابی، متن ذخیره‌شده را جایگزین کنید و دکمه را بزنید.</p><textarea id="bk" dir="ltr">${esc(JSON.stringify(db))}</textarea>${btn('restore','','بازیابی','on')}<p id="msg"></p>`}
+};
+const arr=k=>db[k]=db[k]||[];
+const doneOn=d=>(db.tasks[key(d)]||[]).filter(t=>t.done).length;
+const habitsOn=d=>db.habits.filter(h=>h.days[key(d)]).length;
+function theme(){}
+const del=(k,i)=>btn('rm',k+'|'+i,'✕','','حذف');
+Object.assign(views,{
+'داشبورد'(){
+ const t=db.tasks[key(today())]||[];
+ const xp=Object.values(db.tasks).flat().filter(x=>x.done).length*10+db.habits.reduce((s,h)=>s+Object.values(h.days).filter(Boolean).length*5,0);
+ const act=d=>doneOn(d)+habitsOn(d);let s=0,d=act(today())?today():add(today(),-1);while(act(d)&&s<999){s++;d=add(d,-1)}
+ let bars='';for(let i=27;i>=0;i--){const n=act(add(today(),-i));bars+=`<span class="grow" style="height:${4+Math.min(n,10)*7}px;background:var(--acc)" title="${fa(n)}"></span>`}
+ return `<h2>امروز ${fa(t.filter(x=>x.done).length)} از ${fa(t.length)} کار انجام شده</h2>`+t.filter(x=>!x.done).map(x=>`<div class="item ${x.pr}">${esc(x.x)}</div>`).join('')+`<p>سطح ${fa(Math.floor(xp/100)+1)}، امتیاز ${fa(xp)}، زنجیرهٔ ${fa(s)} روز</p><h2>فعالیت ۲۸ روز اخیر</h2><div style="display:flex;gap:2px;align-items:flex-end;height:80px">${bars}</div>`},
+'هفته'(){
+ let h='<div class="row">'+btn('shift',-7,'هفته قبل')+btn('shift',7,'هفته بعد')+'</div>';
+ for(let i=0;i<7;i++){const d=add(week(sel),i);h+=`<h2>${btn('open',d.getTime(),jf(d,{weekday:'long',day:'numeric',month:'long'}))}</h2>`+(db.tasks[key(d)]||[]).map(t=>`<div class="item ${t.done?'done':t.pr}">${esc(t.x)}</div>`).join('')}
+ return h},
+'مالی'(){
+ const l=arr('money'),sum=s=>l.filter(m=>Math.sign(m.a)===s).reduce((n,m)=>n+Math.abs(m.a),0),f=n=>n.toLocaleString('fa-IR');
+ return form('money','بابت چه؟',`<input type="number" min="0" id="amt" placeholder="مبلغ (تومان)"><select id="mc">${MC.map(c=>`<option>${c}</option>`).join('')}</select><select id="kind"><option value="-1">هزینه</option><option value="1">درآمد</option></select>`)+`<p>درآمد ${f(sum(1))}، هزینه ${f(sum(-1))}، مانده ${f(sum(1)-sum(-1))} تومان</p>`+l.map((m,i)=>`<div class="item"><span class="grow">${esc(m.x)}</span>${m.a>0?'درآمد':'هزینه'} ${f(Math.abs(m.a))} ${del('money',i)}</div>`).join('')},
+'کتابخانه'(){
+ return form('lib','نام کتاب، فیلم یا پادکست')+arr('lib').map((b,i)=>`<div class="item"><span class="grow">${esc(b.x)}</span>${btn('state',i,['در فهرست','در حال انجام','تمام‌شده'][b.s])}${del('lib',i)}</div>`).join('')},
+'نقشه راه'(){
+ return form('road','مرحلهٔ تازهٔ مسیر')+arr('road').map((r,i)=>`<div class="item">${btn('step',i,r.done?'✓':'○',r.done?'on':'','وضعیت مرحله')}<span class="grow ${r.done?'done':''}">${fa(i+1)}. ${esc(r.x)}</span>${del('road',i)}</div>`).join('')},
+'دفترچه'(){
+ return '<input id="find" style="width:100%" placeholder="جست‌وجو در یادداشت‌ها">'+Object.entries(db.notes).filter(n=>n[1]).map(([k,v])=>{const d=new Date(...k.split('-').map((n,i)=>i===1?n-1:+n),12);return `<div class="item note"><div>${btn('open',d.getTime(),jf(d,{dateStyle:'long'}))}<br>${esc(v)}</div></div>`}).join('')},
+'تنظیمات'(){
+ return '<h2>ظاهر</h2><div class="row">'+btn('mode','light','روشن')+btn('mode','dark','تیره')+'</div><h2>رنگ اصلی</h2><div class="row">'+[['#FDE100','فیروزه‌ای'],['#FDE100','بنفش'],['#FDE100','گلی'],['#FDE100','آبی']].map(c=>btn('acc',c[0],c[1])).join('')+'</div>'}
+});
+const order=['داشبورد','امروز','هفته','ماه','عادت‌ها','هدف‌ها','مالی','کتابخانه','نقشه راه','دفترچه','تمرکز','تنظیمات','پشتیبان'];
+const copy={...views};order.forEach(k=>delete views[k]);order.forEach(k=>views[k]=copy[k]);
+tab='داشبورد';theme();
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const a=el.dataset.a,v=el.dataset.v,x=$('in')?$('in').value.trim():'';
+ if(a==='money'&&x&&+$('amt').value>0)arr('money').push({x,a:$('amt').value*$('kind').value,c:$('mc').value});
+ if(a==='lib'&&x)arr('lib').push({x,s:0});
+ if(a==='road'&&x)arr('road').push({x});
+ if(a==='state')db.lib[v].s=(db.lib[v].s+1)%3;
+ if(a==='step')db.road[v].done=!db.road[v].done;
+ if(a==='rm'){const[k,i]=v.split('|');db[k].splice(i,1)}
+ if(a==='mode'){db.mode=v;theme()}
+ if(a==='acc'){db.acc=v;theme()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='find')document.querySelectorAll('.note').forEach(n=>n.hidden=!n.textContent.includes(e.target.value))});
+let left=1500,end=0;
+
+const ring=(p,s)=>`<svg viewBox="0 0 120 120" style="width:${s}px;flex:none" role="img" aria-label="${fa(p)} درصد"><g fill="none" stroke-width="12"><circle cx="60" cy="60" r="50" stroke="#3d4148"/><circle cx="60" cy="60" r="50" stroke="#FDE100" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" transform="rotate(-90 60 60)" opacity="${p?1:0}"/></g><text x="60" y="69" text-anchor="middle" fill="#cfd0d4" font-size="26" font-weight="800">${fa(p)}٪</text></svg>`;
+function area(vals){const m=Math.max(1,...vals),pts=vals.map((v,i)=>`${i*320/(vals.length-1)},${105-v/m*95}`).join(' ');
+ return `<svg viewBox="-4 0 328 112"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--acc)" stop-opacity=".5"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs><polygon points="0,110 ${pts} 320,110" fill="none"/><polyline points="${pts}" fill="none" stroke="var(--acc)" stroke-width="3" stroke-linejoin="round"/></svg>`}
+const bar=(label,v,max,color,text)=>`<div class="row"><span style="width:90px;overflow:hidden">${esc(label)}</span><span class="grow" style="background:var(--line);border-radius:8px;height:12px"><span style="display:block;height:12px;border-radius:8px;width:${max?v/max*100:0}%;background:${color}"></span></span><small>${text}</small></div>`;
+views['داشبورد']=()=>{const t=db.tasks[key(today())]||[],n=t.filter(x=>x.done).length,p=t.length?Math.round(n/t.length*100):0;
+ const act=d=>doneOn(d)+habitsOn(d);let s=0,d=act(today())?today():add(today(),-1);while(act(d)&&s<999){s++;d=add(d,-1)}
+ const xp=Object.values(db.tasks).flat().filter(x=>x.done).length*10+db.habits.reduce((a,x)=>a+Object.values(x.days).filter(Boolean).length*5,0);
+ const last=[...Array(28)].map((_,i)=>act(add(today(),i-27)));
+ return `<div class="hero">${ring(p,120)}<div><b>پیشرفت امروز</b><br>${fa(n)} از ${fa(t.length)} کار انجام شده</div></div><div class="tiles">${[['زنجیره',s],['امتیاز',xp],['سطح',Math.floor(xp/100)+1]].map(a=>`<div class="box"><b>${fa(a[1])}</b>${a[0]}</div>`).join('')}</div><div class="box"><h2>فعالیت ۲۸ روز اخیر</h2>${area(last)}</div><div class="box"><h2>عادت‌ها در هفت روز</h2>${db.habits.map(x=>{const c=[0,1,2,3,4,5,6].filter(i=>x.days[key(add(today(),-i))]).length;return bar(x.x,c,7,'var(--acc)',fa(c)+' روز')}).join('')||'<p>از بخش عادت‌ها یک عادت اضافه کنید.</p>'}</div>`};
+const money0=views['مالی'];views['مالی']=()=>{const l=arr('money'),sum=s=>l.reduce((a,m)=>a+(Math.sign(m.a)===s?Math.abs(m.a):0),0),i=sum(1),o=sum(-1),m=Math.max(i,o);
+ return `<div class="box">${bar('درآمد',i,m,'#FDE100',i.toLocaleString('fa-IR'))}${bar('هزینه',o,m,'#8b8e96',o.toLocaleString('fa-IR'))}</div>`+money0()};
+const bk0=views['پشتیبان'];views['پشتیبان']=()=>'<div class="box">'+btn('dl','','ذخیرهٔ فایل پشتیبان','on')+'<p>بازیابی از فایل: <input type="file" id="file" accept=".json,application/json"></p></div>'+bk0();
+document.addEventListener('click',e=>{if(!e.target.closest('[data-a="dl"]'))return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download='roozneghar-'+key(today())+'.json';a.click()});
+document.addEventListener('change',e=>{if(e.target.id==='file'&&e.target.files[0])e.target.files[0].text().then(t=>{$('bk').value=t;document.querySelector('[data-a="restore"]').click()})});
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js');
+
+const CATS=[['درس','#FDE100'],['زبان','#FDE100'],['کار','#FDE100'],['ورزش','#FDE100'],['کتاب','#FDE100'],['خانواده','#FDE100'],['سایر','#FDE100']];
+const MC=['خوراک','حمل‌ونقل','اجاره','آموزش','تفریح','حقوق','سایر'];
+const cat=t=>CATS[t.c]||CATS[6];
+const tag=t=>`<span style="color:${cat(t)[1]}">${cat(t)[0]}${t.m?'، '+fa(t.m)+' دقیقه':''}</span>`;
+const mins=(d,c)=>(db.tasks[key(d)]||[]).filter(t=>t.done&&(c===undefined||CATS.indexOf(cat(t))===c)).reduce((s,t)=>s+(t.m||0),0);
+const hm=m=>fa(Math.floor(m/60))+' ساعت و '+fa(m%60)+' دقیقه';
+const days=(s,n)=>[...Array(n)].map((_,i)=>add(s,i));
+const nav=()=>'<div class="row">'+btn('shift',-7,'هفته قبل')+btn('shift',7,'هفته بعد')+'</div>';
+views['هفته']=()=>nav()+days(week(sel),7).map(d=>{const l=db.tasks[key(d)]||[];return `<div class="box"><div class="row">${btn('open',d.getTime(),jf(d,{weekday:'long',day:'numeric',month:'long'}))}<span class="grow"></span><small>${fa(l.filter(t=>t.done).length)} از ${fa(l.length)}</small></div>${l.map((t,i)=>`<label class="item"><input type="checkbox" data-a="wk" data-v="${key(d)}|${i}" ${t.done?'checked':''}><span class="grow ${t.done?'done':''}">${esc(t.x)}</span><small>${tag(t)}</small></label>`).join('')}</div>`}).join('');
+views['آمار']=()=>{const w=days(week(sel),7),total=w.reduce((s,d)=>s+mins(d),0),prev=days(add(week(sel),-7),7).reduce((s,d)=>s+mins(d),0),max=Math.max(60,...w.map(d=>mins(d)));
+ const bars=w.map((d,i)=>{let y=130;const x=280-i*44;return CATS.map((c,j)=>{const v=mins(d,j)/max*120;y-=v;return v?`<rect x="${x}" y="${y}" width="30" height="${v}" fill="url(#p${j})" stroke="#8b8e96" stroke-width=".5"/>`:''}).join('')+`<text x="${x+15}" y="146" text-anchor="middle" font-size="12" fill="currentColor">${jf(d,{weekday:'narrow'})}</text>`}).join('');
+ const start=add(week(today()),-105);
+ return nav()+`<div class="box"><h2>ساعت هر دسته در هفته</h2><p>${hm(total)}<br><small>هفتهٔ قبل: ${hm(prev)}</small></p><svg viewBox="0 0 320 150">${bars}</svg><div class="row">${CATS.map((c,j)=>`<span class="row"><svg style="width:14px;height:14px"><rect width="14" height="14" fill="url(#p${j})" stroke="#8b8e96"/></svg>${c[0]}</span>`).join('')}</div></div>`+CATS.map((c,j)=>{const sum=w.reduce((s,d)=>s+mins(d,j),0);return `<div class="box"><b style="color:${c[1]}">${c[0]}</b> <small>این هفته ${hm(sum)}</small><svg viewBox="0 0 192 84" style="direction:ltr">${days(start,112).map((d,i)=>{const m=mins(d,j);return `<rect x="${Math.floor(i/7)*12}" y="${i%7*12}" width="10" height="10" rx="2" fill="${m?'#FDE100':'#cfd0d4'}"/>`}).join('')}</svg></div>`}).join('')};
+views['عادت‌ها']=()=>form('habit','عادت تازه')+db.habits.map((b,i)=>{let n=0,d=b.days[key(today())]?today():add(today(),-1);while(b.days[key(d)]&&n<999){n++;d=add(d,-1)}
+ return `<div class="box"><div class="row"><b class="grow">${esc(b.x)}</b><small>${fa(n)} روز پشت سر هم</small>${btn('dh',i,'✕','','حذف')}</div><div class="grid">${days(add(week(today()),-21),28).map(d=>d>today()?`<small>${fa(jd(d))}</small>`:btn('tick',i+'|'+key(d),fa(jd(d)),b.days[key(d)]?'on':'')).join('')}</div></div>`}).join('');
+const due=s=>{if(!s)return '';const d=new Date(s+'T12:00'),n=Math.round((d-today())/864e5);return `<small class="${n<3?'hi':''}">${jf(d,{day:'numeric',month:'long'})}، ${n<0?'گذشته':fa(n)+' روز مانده'}</small>`};
+views['هدف‌ها']=()=>form('goal','هدف بزرگ تازه')+db.goals.map((g,i)=>{const s=g.subs||[],n=s.filter(x=>x.done).length;return `<div class="box"><div class="row"><b class="grow">${esc(g.x)}</b><small>${fa(n)} از ${fa(s.length)}</small>${btn('dg',i,'✕','','حذف')}</div><progress max="${s.length||1}" value="${n}"></progress>${s.map((x,j)=>`<div class="item">${btn('gsub',i+'|'+j,x.done?'✓':'○',x.done?'on':'','وضعیت قدم')}<span class="grow ${x.done?'done':''}">${esc(x.x)}<br>${x.done?'':due(x.due)}</span>${btn('rmsub',i+'|'+j,'✕','','حذف')}</div>`).join('')}<div class="row"><input id="s${i}" class="grow" placeholder="قدم بعدی"><input type="date" id="d${i}" aria-label="ددلاین">${btn('addsub',i,'+','','افزودن قدم')}</div></div>`}).join('');
+const day0=views['امروز'];views['امروز']=()=>{const r=(db.day||{})[key(sel)]||{};return day0()+`<div class="box">ساعت خواب دیشب <input type="number" id="sleep" min="0" max="24" step="0.5" value="${+r.sleep||''}"><div class="row">ارزیابی روز ${[1,2,3,4,5].map(n=>btn('star',n,n<=r.star?'★':'☆','',fa(n)+' ستاره')).join('')}</div></div>`};
+const dayrec=()=>{db.day=db.day||{};return db.day[key(sel)]=db.day[key(sel)]||{}};
+const money1=views['مالی'];views['مالی']=()=>{const g={};arr('money').filter(m=>m.a<0).forEach(m=>g[m.c||'سایر']=(g[m.c||'سایر']||0)-m.a);const all=Object.values(g).reduce((a,b)=>a+b,0);let o=0;
+ const parts=Object.entries(g).map(([n,v])=>{const p=v/all*100,c=CATS[Math.max(0,MC.indexOf(n))][1],s=`<circle cx="60" cy="60" r="45" fill="none" stroke="${c}" stroke-width="22" pathLength="100" stroke-dasharray="${p} 100" stroke-dashoffset="${-o}"/>`;o+=p;return [s,`<div><span style="color:${c}">●</span> ${esc(n)} ${fa(Math.round(p))}٪</div>`]});
+ return Object.entries(g).map(([n,v])=>bar(n,v,all,'#FDE100',fa(Math.round(v/all*100))+'٪')).join('')+money1()};
+const SKINS={'شب':['#FDE100','#FDE100','#FDE100','#FDE100','#FDE100','#FDE100'],'گلبهی':['#FDE100','#cfd0d4','#FDE100','#FDE100','#FDE100','#FDE100'],'جنگل':['#FDE100','#FDE100','#FDE100','#FDE100','#FDE100','#FDE100'],'یاسی':['#FDE100','#cfd0d4','#FDE100','#FDE100','#FDE100','#FDE100']};
+const V=['--bg','--card','--line','--ink','--mute','--acc'];
+function skin(){}
+const set0=views['تنظیمات'];views['تنظیمات']=()=>set0()+'<h2>تم‌ها</h2><div class="row">'+Object.keys(SKINS).map(n=>btn('skin',n,n)).join('')+btn('skin','','پیش‌فرض')+'</div>';
+skin();
+views['تنظیمات']=()=>'<div class="box">استیکرهای محبوب و اخیر در پنجرهٔ انتخاب استیکر دیده می‌شوند.</div>';
+{const ks=Object.keys(views).filter(k=>k!=='آمار');ks.splice(ks.indexOf('عادت‌ها'),0,'آمار');const c={...views};ks.forEach(k=>delete views[k]);ks.forEach(k=>views[k]=c[k])}
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v,[p,q]=(v||'').split('|');
+ if(a==='wk')db.tasks[p][q].done=el.checked;
+ if(a==='addsub'){const x=$('s'+v).value.trim();if(x)(db.goals[v].subs=db.goals[v].subs||[]).push({x,due:$('d'+v).value})}
+ if(a==='gsub')db.goals[p].subs[q].done=!db.goals[p].subs[q].done;
+ if(a==='rmsub')db.goals[p].subs.splice(q,1);
+ if(a==='star')dayrec().star=+v;
+ if(a==='skin'||a==='mode'||a==='acc'){if(a==='skin')db.skin=v;else db.skin='';V.forEach(n=>document.documentElement.style.removeProperty(n));if(a==='mode')db.mode=v;if(a==='acc')db.acc=v;theme();skin()}
+});
+document.addEventListener('input',e=>{if(e.target.id==='sleep'){dayrec().sleep=+e.target.value;save()}});
+
+const SH={m:'روزکار',e:'عصرکار',n:'شب‌کار',r:'استراحت'};
+db.shift=Object.assign({start:'2026-12-28',times:{m:['06:00','14:00'],e:['14:00','22:00'],n:['22:00','06:00']},ov:{}},db.shift);
+const dn=d=>Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5;
+const isoD=s=>new Date(s+'T12:00');
+function stype(d){return db.shift.ov[key(d)]||['m','e','n','r','r'][((dn(d)-dn(isoD(db.shift.start)))%5+5)%5]}
+try{const o=JSON.parse(localStorage.getItem('shiftplanner'));if(o&&!db.merged){
+ Object.assign(db.shift,{start:o.start,times:o.times});for(const s in o.ov||{})db.shift.ov[key(isoD(s))]=o.ov[s];
+ (o.tasks||[]).forEach(t=>{for(let j=0;j<(t.rep?90:1);j++){const d=add(isoD(t.date),j),i=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+  if((t.rep==='w'&&j%7)||('menr'.includes(t.rep||'-')&&stype(d)!==t.rep)||(t.skip||{})[i])continue;const l=db.tasks[key(d)]=db.tasks[key(d)]||[];
+  if(!l.some(a=>a.x===t.x))l.push({x:t.x,time:t.time,pr:t.pr?'hi':'',c:6,m:t.m,done:!!(t.done||{})[i]})}});
+ (o.habits||[]).forEach(a=>{if(db.habits.some(b=>b.x===a.x))return;const q={x:a.x,days:{}};for(const s in a.log)if(a.log[s])q.days[key(isoD(s))]=true;db.habits.push(q)});
+ db.merged=1;save()}}catch(e){}
+function status(){const now=new Date();for(let i=-1;i<40;i++){const d=add(today(),i),t=stype(d);if(t==='r'||fullLeave(d))continue;const[a,b]=db.shift.times[t],at=x=>{const[hh,mm]=x.split(':'),c=new Date(d);c.setHours(+hh,+mm,0,0);return c},s=at(a),e=at(b);if(e<=s)e.setDate(e.getDate()+1);
+ if(e>now){const on=s<=now,m=Math.ceil(((on?e:s)-now)/6e4);return (on?'تا پایان ':'تا شروع ')+SH[t]+': '+fa(Math.floor(m/60))+' ساعت و '+fa(m%60)+' دقیقه'}}return ''}
+const banner=()=>{let n=0;while(n<40&&stype(add(today(),n))!=='r')n++;return `<div class="hero" style="display:block;margin-bottom:10px"><b style="color:#FDE100;font-size:24px">امروز: ${SH[stype(today())]}</b><br>${status()}<br>${n?fa(n)+' روز تا استراحت':'روز استراحت است'}</div>`};
+const dash0=views['داشبورد'];views['داشبورد']=()=>banner()+dash0();
+views['شیفت']=()=>{const first=add(sel,1-jd(sel));let g=['ش','ی','د','س','چ','پ','ج'].map(x=>`<small>${x}</small>`).join('')+'<span></span>'.repeat((first.getDay()+1)%7);
+ for(let d=first,i=0;i<31&&(i===0||jd(d)!==1);i++,d=add(d,1))g+=btn('day',d.getTime(),fa(jd(d)),key(d)===key(sel)?'pick':'');
+ const near=[...Array(91)].map((_,i)=>add(today(),i-30)),sv=isoD(db.shift.start);if(!near.some(d=>key(d)===key(sv)))near.unshift(sv);
+ const iv=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+ return banner()+`<div class="box"><h2>${jf(sel,{month:'long',year:'numeric'})}</h2><div class="row">${btn('day',add(first,-1).getTime(),'ماه قبل')}${btn('day',add(first,32).getTime(),'ماه بعد')}</div><div class="grid">${g}</div></div>
+ <div class="box">${jf(sel,{day:'numeric',month:'long'})}: ${SH[stype(sel)]}<p>اصلاح این روز <select id="ov"><option value="">طبق چرخه</option>${Object.entries(SH).map(([k,v])=>`<option value="${k}" ${db.shift.ov[key(sel)]===k?'selected':''}>${v}</option>`).join('')}</select> ${btn('open',sel.getTime(),'کارهای این روز')}</p></div>
+ <div class="box"><h2>ساعت شیفت‌ها</h2>${['m','e','n'].map(k=>`<div class="row">${SH[k]}<input type="time" data-t="${k}|0" value="${db.shift.times[k][0]}">تا<input type="time" data-t="${k}|1" value="${db.shift.times[k][1]}"></div>`).join('')}<p>شروع چرخه (روزکار) <select id="start">${near.map(d=>`<option value="${iv(d)}" ${iv(d)===db.shift.start?'selected':''}>${jf(d,{day:'numeric',month:'long',year:'numeric'})}</option>`).join('')}</select></p></div>`};
+function score(list){let a=0,b=0;const first=db.habits.map(x=>Math.min(...Object.keys(x.days).filter(k=>x.days[k]).map(k=>dn(new Date(...k.split('-').map((n,i)=>i===1?n-1:+n),12)))));
+ list.filter(d=>d<=today()).forEach(d=>{const t=db.tasks[key(d)]||[];b+=t.length;a+=t.filter(x=>x.done).length;db.habits.forEach((x,i)=>{if(dn(d)>=first[i]){b++;if(x.days[key(d)])a++}})});return b?Math.round(a/b*100):null}
+const cols=(vals,labels)=>`<svg viewBox="0 0 ${vals.length*40} 130" style="direction:ltr">${vals.map((v,i)=>{const x=(vals.length-1-i)*40+6,p=v||0;return `<rect x="${x}" y="${105-p}" width="28" height="${p}" rx="5" fill="#FDE100" stroke="var(--ink)"/><g font-size="10" text-anchor="middle" fill="currentColor"><text x="${x+14}" y="122">${labels[i]}</text><text x="${x+14}" y="${100-p}">${v===null?'':fa(v)}</text></g>`}).join('')}</svg>`;
+views['گزارش']=()=>{const w=days(week(sel),7),f=add(sel,1-jd(sel)),mo=days(f,31).filter((d,i)=>i===0||jd(d)!==1),wk=[0,7,14,21,28].map(i=>score(mo.slice(i,i+7))),real=wk.filter(v=>v!==null);
+ const by=Object.keys(SH).map(k=>[SH[k],score(mo.filter(d=>stype(d)===k))]).filter(a=>a[1]!==null).sort((a,b)=>b[1]-a[1]);
+ return `<div class="box"><h2>درصد انجام هر روز هفته</h2>${cols(w.map(d=>score([d])),w.map(d=>jf(d,{weekday:'narrow'})))}</div><div class="box"><h2>روند ماه</h2>${area(mo.filter(d=>d<=today()).map(d=>score([d])||0).concat(0))}</div><div class="box"><h2>مقایسهٔ هفته‌های ماه</h2>${cols(wk,wk.map((_,i)=>'هفته '+fa(i+1)))}${real.length?'<p>بهترین: هفتهٔ '+fa(wk.indexOf(Math.max(...real))+1)+'</p>':''}</div><div class="box"><h2>عملکرد به تفکیک شیفت</h2>${by.map(a=>bar(a[0],a[1],100,'#FDE100',fa(a[1])+'٪')).join('')||'<p>هنوز داده‌ای ثبت نشده است.</p>'}</div>`};
+SKINS['دورتموند']=['#FDE100','#cfd0d4','#8b8e96','#232529','#FDE100','#FDE100'];
+if(!db.dv){db.dv=1;db.skin='دورتموند';db.mode='light';save()}theme();skin();
+views['تنظیمات']=()=>'<div class="box">استیکرهای محبوب و اخیر در پنجرهٔ انتخاب استیکر دیده می‌شوند.</div>';
+{const ks=Object.keys(views).filter(k=>k!=='شیفت'&&k!=='گزارش');ks.splice(ks.indexOf('امروز')+1,0,'شیفت');ks.splice(ks.indexOf('آمار')+1,0,'گزارش');const c={...views};ks.forEach(k=>delete views[k]);ks.forEach(k=>views[k]=c[k])}
+const render0=render;render=()=>{render0();document.querySelectorAll('#view .grid [data-a=open],#view .grid [data-a=day]').forEach(b=>{const d=new Date(+b.dataset.v),t=stype(d);b.classList.remove('on','dot');b.classList.add('s'+t);if(key(d)===key(today()))b.classList.add('now');if(key(d)===key(sel))b.classList.add('pick');b.insertAdjacentHTML('beforeend','<br><small style="color:inherit">'+SH[t]+'</small>')})};
+document.addEventListener('change',e=>{const el=e.target;
+ if(el.id==='ov'){if(el.value)db.shift.ov[key(sel)]=el.value;else delete db.shift.ov[key(sel)]}
+ else if(el.id==='start')db.shift.start=el.value;
+ else if(el.dataset.t&&el.value){const[k,i]=el.dataset.t.split('|');db.shift.times[k][i]=el.value}
+ else return;save();render()});
+
+const ST=`morning|شیفت|روزکار|M5 17h14M8 17a4 4 0 018 0M12 7v3M6 11l2 2M18 11l-2 2
+evening|شیفت|عصرکار|M4 17h16M7 20h10M8 14a4 4 0 018 0M12 4v5M10 7l2 2 2-2
+night|شیفت|شب‌کار|M15 5a8 8 0 100 14 7 7 0 010-14M18 8v3M16.500 9.500h3
+rest|شیفت|استراحت|M4 18V9M4 14h16v4M8 14v-3h9a3 3 0 013 3
+recovery|شیفت|ریکاوری|M12 19s-7-4-7-9a3.500 3.500 0 017-2 3.500 3.500 0 017 2c0 5-7 9-7 9M9 11h6M12 8v6
+cycle|شیفت|چرخهٔ تازه|M18 9a7 7 0 10.500 5M18 4v5h-5
+read|عادت|مطالعه|M12 7c-3-2-6-2-8-1v11c2-1 5-1 8 1 3-2 6-2 8-1V6c-2-1-5-1-8 1v11
+gym|عادت|ورزش|M7 8v8M17 8v8M4 10v4M20 10v4M7 12h10
+water|عادت|نوشیدن آب|M12 4s-6 7-6 11a6 6 0 0012 0c0-4-6-11-6-11
+meditate|عادت|مدیتیشن|M12 7a1.500 1.500 0 100-.100M12 10v5M5 18c4-4 10-4 14 0M6 13l6-2 6 2
+walk|عادت|پیاده‌روی|M13 5a1 1 0 100-.100M12 8l-1 6 3 3 1 4M11 14l-3 6M12 9l4 3M12 9l-4 2
+learn|عادت|یادگیری|M3 9l9-4 9 4-9 4zM7 11v5c3 2 7 2 10 0v-5
+sleep|عادت|خواب|M5 8h6l-6 8h6M14 5h5l-5 6h5
+food|عادت|غذای سالم|M12 8c-6-3-8 3-6 7s4 5 6 3c2 2 4 1 6-3s0-10-6-7M12 8c0-3 2-4 4-4
+clean|عادت|نظافت|M14 4l-4 9M7 13h8l2 7H5zM10 16v4M13 16v4
+plan|عادت|برنامه‌ریزی|M5 6h14v14H5zM5 10h14M9 4v4M15 4v4M8 15l2 2 4-4
+focus|کارایی|تمرکز|M12 4v3M12 17v3M4 12h3M17 12h3M12 7a5 5 0 100 10 5 5 0 100-10M12 11v2
+done|کارایی|انجام شد|M5 12l5 5 9-10
+progress|کارایی|در حال انجام|M7 4h10M7 20h10M8 4c0 6 8 10 8 16M16 4c0 6-8 10-8 16
+important|کارایی|مهم|M12 5v9M12 18v1
+deadline|کارایی|مهلت|M12 6a7 7 0 100 14 7 7 0 100-14M12 9v4l3 2M9 3h6
+success|کارایی|موفقیت|M7 5h10v4a5 5 0 01-10 0zM7 7H4c0 3 2 4 3 4M17 7h3c0 3-2 4-3 4M12 14v5M8 19h8
+achieve|کارایی|دستاورد|M12 4a5 5 0 100 10 5 5 0 100-10M9 13l-2 7 5-3 5 3-2-7
+goal|کارایی|رسیدن به هدف|M6 21V4M6 5h12l-3 4 3 4H6
+motivated|احساس|باانگیزه|M13 3L6 13h5l-1 8 8-11h-5z
+tired|احساس|خسته|M7 10h3M14 10h3M8 17c2-2 6-2 8 0
+happy|احساس|خوشحال|M8 9v1M16 9v1M7 14c2 5 8 5 10 0z
+focused|احساس|متمرکز|M7 8l3 2M17 8l-3 2M9 12v1M15 12v1M9 17h6
+relaxed|احساس|آرام|M7 10c1 1 2 1 3 0M14 10c1 1 2 1 3 0M8 15c2 3 6 3 8 0
+proud|احساس|سربلند|M5 17l-1-9 5 4 3-7 3 7 5-4-1 9z
+energy|احساس|پرانرژی|M12 8a4 4 0 100 8 4 4 0 100-8M12 3v2M12 19v2M3 12h2M19 12h2M6 6l1 1M17 17l1 1M6 18l1-1M17 7l1-1
+keep|انگیزه|ادامه بده|M5 6l6 6-6 6M13 6l6 6-6 6
+great|انگیزه|آفرین|M7 11v9H4v-9zM7 11l4-7c3 0 2 4 2 6h6l-2 10H7
+step|انگیزه|یک قدم جلو|M4 20h5v-5h5v-5h6M14 4h5v5
+consist|انگیزه|استمرار|M12 3c1 5 6 6 6 11a6 6 0 01-12 0c0-3 2-4 3-6 1 2 2 2 3-5
+begin|انگیزه|شروع تازه|M12 20v-9M12 13c-6 0-7-4-7-7 5 0 7 3 7 7M12 11c0-4 3-6 7-6 0 4-2 6-7 6`.split('\n').map(l=>l.split('|'));
+function stk(id){const s=ST.find(x=>x[0]===id);if(!s)return '';const n=id==='night',c=ST.indexOf(s);
+ const shape=c<6||s[1]==='احساس'?'<circle cx="20" cy="20" r="17"':'<rect x="3" y="3" width="34" height="34" rx="'+(s[1]==='کارایی'?9:14)+'"';
+ return `<svg class="stk" viewBox="0 0 42 44" role="img" aria-label="${s[2]}">${shape} fill="#232529" opacity=".18" transform="translate(1 4)"/>${shape} fill="${n?'#3d4148':'#FDE100'}" stroke="#232529" stroke-width="2.5"/><path d="M9 15q3-8 11-9" fill="none" stroke="#ececee" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="${s[3]}" transform="translate(8 8)" fill="none" stroke="${n?'#FDE100':'#232529'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
+db.ds=db.ds||{};db.fav=db.fav||[];db.rec=db.rec||[];
+let target=null,pending='';
+const grid=l=>l.map(s=>`<div><button class="sb" data-s="${s[0]}">${stk(s[0])}</button><div>${s[2]}</div><button class="sb" data-f="${s[0]}" aria-label="محبوب">${db.fav.includes(s[0])?'★':'☆'}</button></div>`).join('');
+function drawPick(q=''){const found=ST.filter(s=>(s[2]+s[1]+s[0]).includes(q)),pick=ids=>found.filter(s=>ids.includes(s[0]));
+ $('pl').innerHTML=(pick(db.fav).length?'<h2>محبوب‌ها</h2><div class="sg">'+grid(pick(db.fav))+'</div>':'')+(!q&&db.rec.length?'<h2>اخیر</h2><div class="sg">'+grid(db.rec.map(i=>ST.find(s=>s[0]===i)).filter(Boolean))+'</div>':'')+[...new Set(found.map(s=>s[1]))].map(c=>`<h2>${c}</h2><div class="sg">${grid(found.filter(s=>s[1]===c))}</div>`).join('')||'<p>استیکری پیدا نشد.</p>'}
+function openPick(t){target=t;let p=$('pk');if(!p){p=document.createElement('div');p.id='pk';document.body.appendChild(p)}
+ p.innerHTML='<div class="row"><input id="pq" class="grow" placeholder="جست‌وجوی استیکر"><button data-s="">بدون استیکر</button><button data-close="1">بستن</button></div><div id="pl"></div>';p.hidden=false;drawPick()}
+const opener=(t,id)=>`<button class="sb" data-pick="${t}" aria-label="انتخاب استیکر">${stk(id)||'＋☺'}</button>`;
+document.addEventListener('input',e=>{if(e.target.id==='pq')drawPick(e.target.value.trim())});
+document.addEventListener('click',e=>{const q=a=>e.target.closest('['+a+']');let el;
+ if(el=q('data-pick')){e.preventDefault();openPick(el.dataset.pick)}
+ else if(q('data-close'))$('pk').hidden=true;
+ else if(el=q('data-f')){const i=el.dataset.f;db.fav=db.fav.includes(i)?db.fav.filter(x=>x!==i):db.fav.concat(i);save();drawPick($('pq').value.trim())}
+ else if(el=q('data-s')){const id=el.dataset.s,[k,a,b]=target.split(':');
+  if(id)db.rec=[id,...db.rec.filter(x=>x!==id)].slice(0,6);
+  if(k==='new')pending=id;if(k==='task')db.tasks[a][b].s=id;if(k==='habit')db.habits[a].s=id;if(k==='day')db.ds[a]=id;
+  const typed=$('in')?$('in').value:'';$('pk').hidden=true;save();render();if($('in'))$('in').value=typed}
+ else if((el=q('data-a'))&&(el.dataset.a==='task'||el.dataset.a==='habit')&&pending){const all=()=>Object.values(db.tasks).flat().concat(db.habits),old=new Set(all()),s=pending;setTimeout(()=>{const fresh=all().filter(x=>!old.has(x));if(fresh.length){fresh.forEach(x=>x.s=s);pending='';save();render()}})}
+});
+function badges(){const has=d=>doneOn(d)+habitsOn(d)>0,full=d=>{const t=db.tasks[key(d)]||[];return t.length>0&&t.every(x=>x.done)};
+ const par=k=>new Date(...k.split('-').map((n,i)=>i===1?n-1:+n),12),all=[...Object.keys(db.tasks),...db.habits.flatMap(x=>Object.keys(x.days))].map(par).filter(d=>d<=today()).sort((a,b)=>a-b);
+ const r={first:false,cycle:false,week7:false,c30:false,goal:db.goals.some(g=>g.subs&&g.subs.length&&g.subs.every(s=>s.done)),perfect:false};
+ if(!all.length)return r;let run=0;const hr=db.habits.map(()=>0);
+ for(let d=all[0];d<=today();d=add(d,1)){if(full(d))r.first=true;run=has(d)?run+1:0;if(run>=30)r.c30=true;
+  db.habits.forEach((x,i)=>{hr[i]=x.days[key(d)]?hr[i]+1:0;if(hr[i]>=7)r.week7=true});
+  if(((dn(d)-dn(isoD(db.shift.start)))%5+5)%5===0&&[0,1,2,3,4].every(j=>has(add(d,j))))r.cycle=true;
+  if(d.getDay()===6&&[0,1,2,3,4,5,6].every(j=>full(add(d,j))))r.perfect=true}
+ return r}
+const BD=[['first','done','اولین روز کامل','همهٔ کارهای یک روز'],['cycle','cycle','چرخهٔ پنج‌روزه','پنج روز چرخه، هر روز دست‌کم یک فعالیت'],['week7','consist','هفت روز عادت','یک عادت، هفت روز پیاپی'],['c30','achieve','سی روز استمرار','سی روز فعال پیاپی'],['goal','goal','هدف محقق‌شده','تمام قدم‌های یک هدف'],['perfect','success','هفتهٔ بی‌نقص','همهٔ کارهای هر هفت روز']];
+views['نشان‌ها']=()=>{const r=badges();return `<div class="box"><h2>پروفایل من</h2>${fa(BD.filter(b=>r[b[0]]).length)} از ${fa(6)} نشان</div><div class="tiles">${BD.map(b=>`<div class="box badge ${r[b[0]]?'':'locked'}">${stk(b[1])}<div>${b[2]}</div><small>${b[3]}</small></div>`).join('')}</div>`};
+const render1=render;render=()=>{render1();const v=$('view');if(!v.querySelector)return;
+ v.querySelectorAll('[data-a=check],[data-a=wk]').forEach(c=>{const[k,i]=c.dataset.a==='wk'?c.dataset.v.split('|'):[key(sel),c.dataset.v];c.insertAdjacentHTML('afterend',opener('task:'+k+':'+i,db.tasks[k][i].s))});
+ v.querySelectorAll('[data-a=dh]').forEach(c=>c.parentNode.insertAdjacentHTML('afterbegin',opener('habit:'+c.dataset.v,db.habits[c.dataset.v].s)));
+ const add1=v.querySelector('[data-a=task],[data-a=habit]');if(add1)add1.insertAdjacentHTML('beforebegin',opener('new',pending));
+ const day=()=>`<div class="row">استیکر این روز ${opener('day:'+key(sel),db.ds[key(sel)])}</div>`;
+ const note=$('note');if(tab==='امروز'&&note)note.insertAdjacentHTML('beforebegin',day());
+ if(tab==='شیفت'){v.insertAdjacentHTML('beforeend','<div class="box">'+day()+'</div>')}
+ if(tab==='دفترچه')v.querySelectorAll('.note [data-a=open]').forEach(b=>b.insertAdjacentHTML('beforebegin',stk(db.ds[key(new Date(+b.dataset.v))])));
+ v.querySelectorAll('.grid [data-a=day],.grid [data-a=open]').forEach(b=>{const d=new Date(+b.dataset.v),pos=((dn(d)-dn(isoD(db.shift.start)))%5+5)%5;if(pos===4&&!db.shift.ov[key(d)])b.classList.add('r2');if(db.ds[key(d)])b.insertAdjacentHTML('beforeend','<br>'+stk(db.ds[key(d)]))});
+ if(tab==='داشبورد'||tab==='شیفت'){const h=v.querySelector('.hero'),t=stype(today()),pos=((dn(today())-dn(isoD(db.shift.start)))%5+5)%5;if(h)h.insertAdjacentHTML('afterbegin',stk({m:'morning',e:'evening',n:'night',r:pos===4?'recovery':'rest'}[t])+(pos===0?stk('cycle'):''))}};
+
+const mini=(p,label)=>`<div class="box"><svg viewBox="0 0 80 80" style="width:74px"><g fill="none" stroke-width="9"><circle cx="40" cy="40" r="33" stroke="var(--line)"/><circle cx="40" cy="40" r="33" stroke="#FDE100" stroke-linecap="round" pathLength="100" stroke-dasharray="${p} 100" opacity="${p?1:0}" transform="rotate(-90 40 40)"/></g><text x="40" y="46" text-anchor="middle" font-size="17" font-weight="900" fill="currentColor">${fa(p)}٪</text></svg>${label}</div>`;
+const shiftIcon=d=>stk({m:'morning',e:'evening',n:'night',r:((dn(d)-dn(isoD(db.shift.start)))%5+5)%5===4?'recovery':'rest'}[stype(d)]);
+const pct=(a,b)=>b?Math.round(a/b*100):0;
+views['داشبورد']=()=>{const k=key(today()),l=db.tasks[k]||[],done=l.filter(t=>t.done).length,w=days(week(today()),7).filter(d=>d<=today()),wt=w.flatMap(d=>db.tasks[key(d)]||[]);
+ return `<div class="hero"><div style="transform:scale(2);margin:14px 18px">${shiftIcon(today())}</div><div><small style="color:#3d4148">شیفت امروز</small><br><b style="font-size:28px">${SH[stype(today())]}</b><br>${status()}</div></div>
+<div class="box"><div class="grid">${days(today(),5).map(d=>`<div>${shiftIcon(d)}<small>${jf(d,{weekday:'short'})}</small></div>`).join('')}</div></div>
+<div class="tiles">${mini(pct(done,l.length),'کارهای امروز')}${mini(pct(habitsOn(today()),db.habits.length),'عادت‌ها')}${mini(pct(wt.filter(t=>t.done).length,wt.length),'این هفته')}</div>
+<h2>کارهای امروز</h2>${l.map((t,i)=>`<div class="item"><input type="checkbox" data-a="wk" data-v="${k}|${i}" ${t.done?'checked':''} aria-label="انجام شد"><span class="grow ${t.done?'done':t.pr}">${esc(t.x)}</span></div>`).join('')||'<div class="box">امروز هنوز کاری ندارید.<br>'+btn('tab','امروز','＋ افزودن کار','on')+'</div>'}
+<div class="box"><h2>فعالیت دو هفتهٔ اخیر</h2>${area([...Array(14)].map((_,i)=>{const d=add(today(),i-13);return doneOn(d)+habitsOn(d)}))}</div>`};
+const ICON={'داشبورد':['خانه','M4 11l8-7 8 7v9h-5v-6H9v6H4z'],'امروز':['امروز','M5 5h14v15H5zM8 12l3 3 5-6'],'شیفت':['شیفت','M5 6h14v14H5zM5 10h14M9 3v5M15 3v5'],'گزارش':['گزارش','M5 20v-8M12 20V4M19 20v-11'],'بیشتر':['بیشتر','M5 5h5v5H5zM14 5h5v5h-5zM5 14h5v5H5zM14 14h5v5h-5z']};
+const MENU={'هفته':'plan','ماه':'deadline','آمار':'progress','عادت‌ها':'consist','هدف‌ها':'goal','مالی':'success','کتابخانه':'read','نقشه راه':'step','دفترچه':'learn','تمرکز':'focus','نشان‌ها':'achieve','پشتیبان':'important'};
+views['بیشتر']=()=>`<div class="menu">${Object.entries(MENU).map(([n,i])=>btn('tab',n,stk(i)+n)).join('')}</div><div class="box">ظاهر <div class="row">${btn('look','dark','طوسی تیره',db.look==='light'?'':'on')}${btn('look','light','طوسی روشن',db.look==='light'?'on':'')}</div></div>`;
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a="look"]');if(el)db.look=el.dataset.v});
+const render2=render;render=()=>{document.documentElement.dataset.look=db.look||'dark';render2();$('nav').innerHTML=Object.entries(ICON).map(([t,[n,p]])=>btn('tab',t,`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${p}"/></svg>${n}`,t===tab||(t==='بیشتر'&&!ICON[tab])?'on':'')).join('')};
+
+function scene(t){const night=t==='n',sky={m:['#FDE100','#ececee'],e:['#e5c900','#8b8e96'],n:['#232529','#3d4148'],r:['#cfd0d4','#FDE100']}[t];
+ const orb={m:'<circle cx="85" cy="135" r="42" fill="#ececee"/><circle cx="85" cy="135" r="58" fill="#ececee" opacity=".35"/>',e:'<circle cx="90" cy="150" r="40" fill="#FDE100"/>',n:'<circle cx="80" cy="70" r="30" fill="#FDE100"/><circle cx="94" cy="60" r="28" fill="#282a2f"/>'+[[30,40],[140,30],[170,95],[55,120],[200,55],[125,110]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.500" fill="#FDE100"/>`).join(''),r:'<circle cx="80" cy="75" r="30" fill="#ececee"/><path d="M135 60q10-12 20 0q10-12 20 0" fill="none" stroke="#3d4148" stroke-width="3"/>'}[t];
+ const city=t==='r'?'<path d="M40 175l18-45 18 45zM70 175l24-62 24 62z" fill="#3d4148"/>':[[20,40],[48,65],[82,30],[300,50],[335,72]].map(([x,y])=>`<rect x="${x}" y="${185-y}" width="24" height="${y}" rx="4" fill="#3d4148"/><path d="M${x+7} ${195-y}v5M${x+17} ${195-y}v5M${x+7} ${210-y}v5" stroke="#FDE100" stroke-width="4"/>`).join('');
+ return `<svg viewBox="0 0 380 220"><defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="380" height="220" fill="url(#sky)"/>${orb}${city}<path d="M0 185q90-40 190-8t190-12v55H0z" fill="#8b8e96"/><path d="M0 205q110-30 220 0t160-10v25H0z" fill="#31343a"/></svg>`}
+views['داشبورد']=()=>{const t=stype(today()),k=key(today()),l=db.tasks[k]||[],done=l.filter(x=>x.done).length;
+ const share=d=>{const a=db.tasks[key(d)]||[],n=a.length+db.habits.length;return n?Math.round((a.filter(x=>x.done).length+habitsOn(d))/n*100):0};
+ const p=share(today()),msg=p===100?'عالی! امروز کامل شد':p>=50?'بیشتر راه را رفته‌ای':p?'شروع خوبی بود':'با یک کار کوچک شروع کن';
+ return `<div class="scene ${t==='n'?'dk':''}">${scene(t)}<div class="txt"><span class="pill">شیفت امروز</span><b>${SH[t]}</b>${status()}</div></div>
+<div class="box"><div class="grid">${days(today(),5).map((d,i)=>`<div class="${i?'':'on'}" style="border-radius:18px;padding:6px 0">${shiftIcon(d)}<div style="font-size:11px">${jf(d,{weekday:'short'})}</div></div>`).join('')}</div></div>
+<div class="tiles">${mini(p,msg)}${mini(pct(done,l.length),'کارها')}${mini(pct(habitsOn(today()),db.habits.length),'عادت‌ها')}</div>
+<h2>کارهای امروز</h2>${l.map((x,i)=>`<div class="item"><input type="checkbox" data-a="wk" data-v="${k}|${i}" ${x.done?'checked':''} aria-label="انجام شد"><span class="grow ${x.done?'done':x.pr}">${esc(x.x)}</span></div>`).join('')||'<div class="box" style="text-align:center">'+stk('begin')+'<p>روزت هنوز خالی است.</p>'+btn('tab','امروز','＋ افزودن کار','on')+'</div>'}
+<div class="box"><h2>هفت روز اخیر</h2><div class="week">${[6,5,4,3,2,1,0].map(n=>{const d=add(today(),-n),v=share(d);return `<div>${fa(v)}٪<i style="height:${v}px"></i>${jf(d,{weekday:'narrow'})}</div>`}).join('')}</div></div>`};
+
+db.work=db.work||{};db.proj=db.proj||[];db.title=db.title||{};
+const fullLeave=d=>{const w=(db.work||{})[key(d)];return !!w&&(w.leave==='روزانه'||w.leave==='استعلاجی')};
+const par=k=>{const[y,m,d]=k.split('-');return new Date(+y,m-1,+d,12)};
+const monthOf=d=>{const f=add(d,1-jd(d));return days(f,31).filter((x,i)=>i===0||jd(x)!==1)};
+const hours=(a,b)=>{if(!a||!b)return 0;const m=s=>+s.slice(0,2)*60+ +s.slice(3);return ((m(b)-m(a)+1440)%1440)/60};
+const fh=n=>(Math.round(n*100)/100).toLocaleString('fa-IR')+' ساعت';
+const sum=d=>{const r={ot:0,day:0,sick:0,hl:0,swap:0};monthOf(d).forEach(x=>{const w=db.work[key(x)];if(!w)return;r.ot+=hours(w.from,w.to);r.hl+=w.leave==='ساعتی'?+w.lh||0:0;r.day+=w.leave==='روزانه';r.sick+=w.leave==='استعلاجی';r.swap+=!!w.swap});return r};
+const full=d=>jf(d,{day:'numeric',month:'long',year:'numeric'});
+const dsel=(id,v,none)=>{const l=[...Array(400)].map((_,i)=>key(add(today(),i-30)));if(v&&!l.includes(v))l.unshift(v);return `<select id="${id}">${none?`<option value="">${none}</option>`:''}${l.map(k=>`<option value="${k}" ${k===v?'selected':''}>${full(par(k))}</option>`).join('')}</select>`};
+const opt=(list,v)=>list.map(([a,b])=>`<option value="${a}" ${a===v?'selected':''}>${b}</option>`).join('');
+const stepper=()=>`<div class="row">${btn('shift',-1,'روز قبل')}<b class="grow" style="text-align:center">${jf(sel,{weekday:'long',day:'numeric',month:'long'})}</b>${btn('shift',1,'روز بعد')}</div>`;
+views['کارکرد']=()=>{const w=db.work[key(sel)]||{},r=sum(sel),months=[];let d=sel;for(let i=0;i<6;i++){months.unshift(d);d=add(d,-jd(d))}const max=Math.max(1,...months.map(m=>sum(m).ot));
+ return `<div class="hero" style="display:block"><b>${jf(sel,{month:'long',year:'numeric'})}</b><br>اضافه‌کاری: <b style="font-size:28px">${fh(r.ot)}</b><br>مرخصی روزانه ${fa(r.day)}، استعلاجی ${fa(r.sick)}، ساعتی ${fh(r.hl)}<br>چنج شیفت ${fa(r.swap)}</div>
+<div class="box">${stepper()}<p>شیفت فعلی: <b>${SH[stype(sel)]}</b></p><div class="row">تغییر شیفت <select id="wsh">${opt([['','طبق چرخه'],...Object.entries(SH)],db.shift.ov[key(sel)]||'')}</select></div><div class="row">چنج با <input id="wsw" class="grow" placeholder="نام همکار (اختیاری)" value="${esc(w.swap||'')}"></div><div class="row">مرخصی <select id="wl">${opt(['','روزانه','استعلاجی','ساعتی'].map(x=>[x,x||'ندارم']),w.leave||'')}</select><input type="number" id="wlh" min="0" step="0.5" placeholder="ساعت مرخصی" style="width:130px" value="${+w.lh||''}"></div><div class="row">اضافه‌کاری از <input type="time" id="wf" value="${esc(w.from||'')}">تا<input type="time" id="wt" value="${esc(w.to||'')}"></div><div class="row"><input id="wn" class="grow" placeholder="توضیح" value="${esc(w.note||'')}">${btn('wsave','','ثبت','on')}${btn('wdel','','پاک کردن')}</div></div>
+<div class="box"><h2>اضافه‌کاری شش ماه</h2>${months.map(m=>bar(jf(m,{month:'long'}),sum(m).ot,max,'#FDE100',fh(sum(m).ot))).join('')}</div>
+<div class="box"><h2>ثبت‌های این ماه</h2>${monthOf(sel).filter(x=>db.work[key(x)]).map(x=>{const v=db.work[key(x)];return `<div class="item">${btn('day',x.getTime(),jf(x,{day:'numeric',month:'long'}))}<span class="grow">${[v.leave&&'مرخصی '+v.leave,v.swap&&'چنج با '+esc(v.swap),hours(v.from,v.to)&&'اضافه‌کاری '+fh(hours(v.from,v.to)),esc(v.note||'')].filter(Boolean).join('، ')}</span></div>`}).join('')||'<p>ثبتی ندارید.</p>'}</div>`};
+let pid=null;const ST3=['انجام‌نشده','در حال انجام','انجام‌شده'];
+views['پروژه‌ها']=()=>{const p=db.proj.find(x=>x.id===pid);
+ if(!p)return `<div class="box"><h2>پروژهٔ تازه</h2><div class="row"><input id="pn" class="grow" placeholder="نام پروژه">${dsel('pdue','', 'بدون مهلت')}</div><div class="row"><input id="pd" class="grow" placeholder="هدف و توضیح">${btn('padd','','ساختن','on')}</div></div>`+db.proj.map(x=>{const n=x.tasks.filter(t=>t.st===2).length;return `<div class="box"><div class="row"><b class="grow">${esc(x.name)}</b>${btn('popen',x.id,'باز کردن','on')}</div><progress max="${x.tasks.length||1}" value="${n}"></progress><small>${fa(n)} از ${fa(x.tasks.length)} تسک${x.due?'، مهلت '+full(par(x.due)):''}</small></div>`}).join('');
+ return `<div class="row">${btn('popen','','بازگشت')}<b class="grow">${esc(p.name)}</b>${btn('pdel',p.id,'حذف پروژه')}</div><div class="box"><p>${esc(p.desc)}</p>${p.due?'مهلت: '+full(par(p.due)):''}<textarea id="pnote" placeholder="یادداشت‌های پروژه">${esc(p.note||'')}</textarea></div><div class="box"><div class="row"><input id="tn" class="grow" placeholder="تسک تازه"><select id="tpr">${opt([['','عادی'],['hi','مهم']],'')}</select>${dsel('tdue','','بدون مهلت')}${btn('tadd','','افزودن','on')}</div></div>`+ST3.map((s,j)=>`<h2>${s} (${fa(p.tasks.filter(t=>t.st===j).length)})</h2>`+p.tasks.map((t,i)=>t.st!==j?'':`<div class="item"><span class="grow ${j===2?'done':t.pr}">${esc(t.x)}${t.pr?' (مهم)':''}<br><small>${t.due?full(par(t.due)):''}</small></span>${btn('tmove',i,j===2?'↺':j?'✓':'▶','on','مرحلهٔ بعد')}${btn('ttoday',i,'به امروز')}${btn('tdel',i,'✕','','حذف')}</div>`).join('')).join('')};
+views['دفترچه']=()=>`<div class="box">${stepper()}<input id="jt" style="width:100%;margin-bottom:8px" placeholder="عنوان امروز" value="${esc(db.title[key(sel)]||'')}"><textarea id="note" style="min-height:220px" placeholder="امروز چه گذشت؟">${esc(db.notes[key(sel)]||'')}</textarea><small>خودکار ذخیره می‌شود.</small></div>`+Object.keys(db.notes).filter(k=>db.notes[k]||db.title[k]).sort((a,b)=>par(b)-par(a)).map(k=>`<div class="item note"><div class="grow">${btn('open2',par(k).getTime(),full(par(k)))}<br><b>${esc(db.title[k]||'')}</b><br>${esc((db.notes[k]||'').slice(0,100))}</div></div>`).join('');
+const norm=s=>String(s).replace(/ي/g,'ی').replace(/ك/g,'ک').replace(/\u200c/g,' ').toLowerCase();
+function find(q){q=norm(q.trim());if(!q)return '<p>بخشی از متن را بنویسید.</p>';const out=[],hit=s=>norm(s).includes(q),row=(k,label,text,a)=>`<div class="item"><div class="grow"><small>${label}</small><br>${esc(text)}</div>${btn(a,par(k).getTime(),full(par(k)))}</div>`;
+ new Set([...Object.keys(db.notes),...Object.keys(db.title)]).forEach(k=>{const t=(db.title[k]||'')+' '+(db.notes[k]||'');if(hit(t))out.push([par(k),row(k,'دفترچه',t.slice(0,160),'open2')])});
+ for(const k in db.tasks)db.tasks[k].forEach(t=>{if(hit(t.x))out.push([par(k),row(k,t.done?'کار انجام‌شده':'کار روزانه',t.x,'open')])});
+ for(const k in db.work){const t=(db.work[k].note||'')+' '+(db.work[k].swap||'');if(hit(t))out.push([par(k),row(k,'کارکرد',t,'open3')])}
+ return out.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('')||'<p>چیزی پیدا نشد.</p>'}
+views['جست‌وجو']=()=>'<div class="box"><input id="sq" style="width:100%" placeholder="جست‌وجو در دفترچه، کارها و کارکرد"></div><div id="sres">'+find('')+'</div>';
+Object.assign(MENU,{'کارکرد':'morning','پروژه‌ها':'goal','دفترچه':'learn','جست‌وجو':'focus'});
+const dash1=views['داشبورد'];views['داشبورد']=()=>{const r=sum(today()),w=db.work[key(today())]||{};return `<div class="row">${btn('tab','جست‌وجو','🔍 جست‌وجو')}${btn('tab','دفترچه','دفترچه')}${btn('tab','پروژه‌ها','پروژه‌ها')}</div>`+dash1()+`<div class="box"><h2>کارکرد این ماه</h2>اضافه‌کاری ${fh(r.ot)}${w.leave?'<br>امروز مرخصی '+w.leave+' دارید':''}<p>${btn('tab','کارکرد','ثبت مرخصی، چنج یا اضافه‌کاری','on')}</p></div>`};
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,v=el.dataset.v,k=key(sel),p=db.proj.find(x=>x.id===pid),val=i=>$(i).value;
+ if(a==='wsave'){db.work[k]={leave:val('wl'),lh:val('wlh'),from:val('wf'),to:val('wt'),swap:val('wsw').trim(),note:val('wn').trim()};if(val('wsh'))db.shift.ov[k]=val('wsh');else delete db.shift.ov[k]}
+ if(a==='wdel'){delete db.work[k];delete db.shift.ov[k]}
+ if(a==='padd'&&val('pn').trim())db.proj.push({id:String(Date.now()),name:val('pn').trim(),desc:val('pd'),due:val('pdue'),tasks:[]});
+ if(a==='popen')pid=v||null;
+ if(a==='pdel'&&confirm('پروژه و تسک‌هایش حذف شود؟')){db.proj=db.proj.filter(x=>x.id!==v);pid=null}
+ if(a==='tadd'&&val('tn').trim())p.tasks.push({x:val('tn').trim(),st:0,pr:val('tpr'),due:val('tdue')});
+ if(a==='tmove')p.tasks[v].st=(p.tasks[v].st+1)%3;
+ if(a==='tdel')p.tasks.splice(v,1);
+ if(a==='ttoday'){const t=key(today());(db.tasks[t]=db.tasks[t]||[]).push({x:p.tasks[v].x+' ('+p.name+')',time:'',pr:p.tasks[v].pr,c:2,m:0});el.textContent='اضافه شد'}
+ if(a==='open2'||a==='open3'){sel=new Date(+v);tab=a==='open2'?'دفترچه':'کارکرد'}
+});
+document.addEventListener('input',e=>{const i=e.target.id;if(i==='sq')$('sres').innerHTML=find(e.target.value);if(i==='jt'){db.title[key(sel)]=e.target.value;if(!db.notes[key(sel)])db.notes[key(sel)]=' ';save()}if(i==='pnote'){db.proj.find(x=>x.id===pid).note=e.target.value;save()}});
+const render3=render;render=()=>{render3();document.querySelectorAll('#view .grid [data-a=day]').forEach(b=>{const w=db.work[key(new Date(+b.dataset.v))];if(w)b.insertAdjacentHTML('beforeend','<br><small style="color:inherit">'+[w.leave&&'مرخصی',hours(w.from,w.to)&&'اضافه',w.swap&&'چنج'].filter(Boolean).join(' ')+'</small>')})};
+function clock(){if(end){left=Math.max(0,Math.round((end-Date.now())/1000));if(!left){end=0;if(tab==='تمرکز')render()}}
+ const c=$('clock');if(c)c.textContent=left?fa(Math.floor(left/60))+':'+(left%60<10?'۰':'')+fa(left%60):'تمام شد'}
+function render(){
+ $('title').textContent=jf(sel,{weekday:'long',day:'numeric',month:'long'});
+ $('sub').textContent='روزنگار، '+jf(sel,{year:'numeric'});
+ $('nav').innerHTML=Object.keys(views).map(t=>btn('tab',t,t,t===tab?'on':'')).join('');
+ $('view').innerHTML=views[tab]();clock()}
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-a]');if(!el)return;
+ const a=el.dataset.a,v=el.dataset.v,k=key(sel),list=db.tasks[k]||[],x=$('in')?$('in').value.trim():'';
+ if(a==='tab')tab=v;
+ if(a==='day'||a==='open'){sel=new Date(+v);if(a==='open')tab='امروز'}
+ if(a==='shift')sel=add(sel,+v);
+ if(a==='now')sel=today();
+ if(a==='task'&&x){const item={x,time:$('time').value,pr:$('pr').value,c:+$('cat').value,m:Math.max(0,+$('dur').value||0)},step=+$('rp').value;for(let j=1;step&&j<(step===1?30:12);j++){const q=key(add(sel,j*step));(db.tasks[q]=db.tasks[q]||[]).push({...item})}const sh=$('rp').value[0]==='s'?$('rp').value[1]:'';for(let j=1;sh&&j<90;j++){const d=add(sel,j);if(stype(d)===sh)(db.tasks[key(d)]=db.tasks[key(d)]||[]).push({...item})}if(!sh||stype(sel)===sh)list.push(item);list.sort((p,q)=>(p.time||'99').localeCompare(q.time||'99'));db.tasks[k]=list}
+ if(a==='check')list[v].done=el.checked;
+ if(a==='del')list.splice(v,1);
+ if(a==='move'){const n=key(add(sel,1));(db.tasks[n]=db.tasks[n]||[]).push(list.splice(v,1)[0])}
+ if(a==='habit'&&x)db.habits.push({x,days:{}});
+ if(a==='tick'){const[i,d]=v.split('|');db.habits[i].days[d]=!db.habits[i].days[d]}
+ if(a==='dh')db.habits.splice(v,1);
+ if(a==='goal'&&x)db.goals.push({x,p:0});
+ if(a==='gp'){const[i,n]=v.split('|');db.goals[i].p=Math.min(100,Math.max(0,db.goals[i].p+ +n))}
+ if(a==='dg')db.goals.splice(v,1);
+ if(a==='set'){end=0;left=v*60}
+ if(a==='run'){if(end)end=0;else{left=left||1500;end=Date.now()+left*1000}}
+ if(a==='restore'){try{const d=JSON.parse($('bk').value);if(!d.tasks||!d.notes||!Array.isArray(d.habits)||!Array.isArray(d.goals))throw 0;db=d;db.shift=db.shift||{start:'2026-12-28',times:{m:['06:00','14:00'],e:['14:00','22:00'],n:['22:00','06:00']},ov:{}};save();$('msg').textContent='بازیابی شد.'}catch(err){$('msg').textContent='متن پشتیبان درست نیست. کل متن را دوباره کپی کنید.'}return}
+ save();render()});
+document.addEventListener('input',e=>{if(e.target.id==='note'){db.notes[key(sel)]=e.target.value;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='in')e.target.parentNode.querySelector('.on').click()});
+setInterval(clock,500);render();
+</script>
+</body>
+</html>
